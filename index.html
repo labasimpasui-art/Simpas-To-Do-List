@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>To-do List App</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff69b4">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+<style>
+    body {
+    background-color: #e6e0f8; 
+    font-family: 'Segoe UI', Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+}
+
+h1 {
+    color: #9b82d1; 
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#TaskInput {
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid #b9aaff; 
+    outline: none;
+    width: 200px;
+}
+
+#TaskInput:focus {
+    border-color: #a18fff;
+    box-shadow: 0 0 5px rgba(161, 143, 255, 0.6); 
+}
+
+button {
+    padding: 10px 15px;
+    margin-left: 5px;
+    border: none;
+    border-radius: 8px;
+    background-color: #9370db; 
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #7a5ecb; 
+}
+
+#TaskList {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+    width: 250px;
+}
+
+#TaskList li {
+    background-color: #b9aaff; 
+    margin-bottom: 8px;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#TaskList li:hover {
+    background-color: #9b82d1; 
+}
+</style>
+</head>
+<body><center>
+        <div>
+        <h1>To-Do List App</h1>
+        <input type="text" id="TaskInput" placeholder="Add a Task">
+        <button onclick="addTask()">ADD</button>
+        <ul id="TaskList"></ul>
+    </div>
+
+    
+    <script>
+        const tasklist = document.getElementById('TaskList');
+
+        function addTask() {
+            const input = document.getElementById('TaskInput');
+            const task = input.value.trim();
+
+            if (task) {
+                const li = document.createElement('li');
+                li.textContent = task;
+                li.onclick = () => li.remove();
+                tasklist.appendChild(li);
+                input.value = "";
+            }
+        }
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/service-worker.js');
+        }
+    </script>
+    </center>
+</body>
+</html>
